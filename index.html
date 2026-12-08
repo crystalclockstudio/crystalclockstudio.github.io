@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crystal Clock Studio — Independent Apps & Games</title>
+  <meta name="description" content="Crystal Clock Studio builds practical AI-powered mobile applications and atmospheric indie games." />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <style>
+    :root {
+      --bg: #081310;
+      --surface: #0e1f1a;
+      --surface-hover: #132922;
+      --border: #1e3d33;
+      --parchment: #e7e1d3;
+      --text: #f0ede4;
+      --muted: #a3b8b0;
+      --mint: #4de8b0;
+      --lime: #d8e62e;
+      --emerald: #106347;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(16, 99, 71, 0.35) 0%, transparent 55%),
+        linear-gradient(rgba(77, 232, 176, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(77, 232, 176, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--mint); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 19, 16, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: var(--parchment);
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .nav-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1.5px solid var(--lime);
+      image-rendering: pixelated;
+      box-shadow: 0 0 14px rgba(216, 230, 46, 0.25);
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); transition: color 0.15s ease; }
+    .nav-links a:hover { color: var(--lime); text-decoration: none; }
+    .hero {
+      padding: 64px 0 52px;
+      text-align: center;
+    }
+    .hero-emblem-wrap {
+      display: inline-block;
+      padding: 6px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--lime), var(--mint));
+      box-shadow: 0 12px 36px rgba(77, 232, 176, 0.18);
+      margin-bottom: 24px;
+    }
+    .hero-logo {
+      display: block;
+      width: 124px;
+      height: 124px;
+      border-radius: 15px;
+      object-fit: cover;
+      image-rendering: pixelated;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(216, 230, 46, 0.1);
+      border: 1px solid rgba(216, 230, 46, 0.35);
+      color: var(--lime);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--parchment);
+      margin-bottom: 16px;
+    }
+    .hero p {
+      max-width: 630px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--mint), var(--lime));
+      color: #071410;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 18px rgba(77, 232, 176, 0.22);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); text-decoration: none; }
+    .section-title {
+      font-size: 1.35rem;
+      color: var(--parchment);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--lime);
+      box-shadow: 0 0 8px var(--lime);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-bottom: 56px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover {
+      border-color: var(--mint);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      background: rgba(77, 232, 176, 0.14);
+      color: var(--mint);
+      border: 1px solid rgba(77, 232, 176, 0.28);
+    }
+    .card h3 { font-size: 1.28rem; color: var(--parchment); margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--lime);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 64px;
+    }
+    .contact-box h2 { font-size: 1.3rem; color: var(--parchment); margin-bottom: 6px; }
+    .contact-box p { color: var(--muted); font-size: 0.95rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links { display: flex; gap: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">
+        <img
+          src="logo.jpg"
+          onerror="this.onerror=null;this.src='CrystalClockStudio%20Logo.jpg';"
+          alt="Crystal Clock Studio Logo"
+          class="nav-logo"
+        />
+        <span>Crystal Clock Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#releases">Apps &amp; Games</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="#contact">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-emblem-wrap">
+        <img
+          src="logo.jpg"
+          onerror="this.onerror=null;this.src='CrystalClockStudio%20Logo.jpg';"
+          alt="Crystal Clock Studio Emblem"
+          class="hero-logo"
+        />
+      </div>
+      <div>
+        <span class="pill">Independent Software &amp; Game Studio</span>
+      </div>
+      <h1>Precision Apps &amp; Atmospheric Worlds</h1>
+      <p>
+        Crystal Clock Studio crafts privacy-conscious mobile utilities powered by modern AI alongside stylized action-adventure games built for mobile and desktop.
+      </p>
+      <a href="#releases" class="btn">Explore Releases</a>
+    </section>
+
+    <section id="releases">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Android Utility App</span>
+          <h3>ClearTerms</h3>
+          <p>
+            An AI-powered document and contract analyzer that breaks down fine print, highlights key obligations and risks, and translates summaries into multiple languages—with local-first history stored on your device.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Seven Paths to Escape</h3>
+          <p>
+            A stylized dark-fantasy adventure set across a mysterious realm of elemental gates, multi-element transformations, and riddle-driven boss encounters.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-box">
+      <div>
+        <h2>Support &amp; Inquiries</h2>
+        <p>Need help with one of our apps or games, or want to share feedback? Reach our team directly.</p>
+      </div>
+      <a href="mailto:crystalclockstudio@gmail.com" class="btn">crystalclockstudio@gmail.com</a>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>&copy; 2026 Crystal Clock Studio. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="app-ads.txt">app-ads.txt</a>
+    </div>
+  </footer>
+</body>
+</html>
