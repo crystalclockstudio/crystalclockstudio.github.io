@@ -1,3 +1,3 @@
 # AdMob authorized seller record for Crystal Clock Studio apps and games
-# Replace pub-0000000000000000 with your real AdMob Publisher ID in Step 3
-google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# Replace pub-5477178915706854 with your real AdMob Publisher ID in Step 3
+google.com, pub-5477178915706854, DIRECT, f08c47fec0942fa0
